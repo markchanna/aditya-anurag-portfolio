@@ -11,7 +11,7 @@ export function GlassCard({ className, glow, children, ...rest }: Props) {
   return (
     <div
       className={cn(
-        "group relative overflow-hidden rounded-3xl border border-white/10 bg-white/[0.03] p-8 backdrop-blur-xl transition-all duration-500",
+        "group relative overflow-hidden rounded-2xl border border-white/10 bg-white/[0.03] p-6 backdrop-blur-xl transition-all duration-500 sm:rounded-3xl sm:p-8",
         "hover:-translate-y-1 hover:border-white/25",
         glow && "hover:shadow-[0_30px_80px_-30px_rgba(200,166,107,0.45)]",
         className

@@ -24,20 +24,20 @@ const ICONS: Record<string, LucideIcon> = {
 
 export function Leadership() {
   return (
-    <section className="relative bg-ink py-28 sm:py-36">
+    <section className="relative bg-ink py-16 sm:py-28 lg:py-36">
       <div className="container">
         <FadeUp>
           <p className="text-[11px] uppercase tracking-[0.3em] text-white/40">
             Leadership Principles
           </p>
-          <h2 className="mt-3 max-w-3xl font-display text-display-sm text-white">
+          <h2 className="mt-3 max-w-3xl font-display text-3xl font-bold leading-[1.05] tracking-tight text-white sm:text-display-sm">
             The operating system
             <br />
             behind the work.
           </h2>
         </FadeUp>
 
-        <div className="mt-16 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+        <div className="mt-10 grid gap-4 sm:mt-16 sm:gap-5 sm:grid-cols-2 lg:grid-cols-3">
           {PRINCIPLES.map((p, i) => {
             const Icon = ICONS[p.icon] ?? Compass;
             return (
@@ -51,7 +51,7 @@ export function Leadership() {
                   ease: [0.22, 1, 0.36, 1],
                   delay: i * 0.08,
                 }}
-                className="group relative overflow-hidden rounded-3xl border border-white/10 bg-white/[0.03] p-8 transition-all duration-500 hover:-translate-y-1 hover:border-white/30"
+                className="group relative overflow-hidden rounded-2xl border border-white/10 bg-white/[0.03] p-6 transition-all duration-500 hover:-translate-y-1 hover:border-white/30 sm:rounded-3xl sm:p-8"
               >
                 <div className="flex items-start justify-between">
                   <span className="grid h-12 w-12 place-items-center rounded-2xl border border-gold/30 bg-gradient-to-br from-gold/20 to-gold/5 text-gold transition-colors duration-500 group-hover:border-gold/60">

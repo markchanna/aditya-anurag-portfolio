@@ -7,6 +7,10 @@ export function LenisProvider({ children }: { children: React.ReactNode }) {
   useEffect(() => {
     const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     if (reduce) return;
+    // Native scrolling on touch devices is smoother than Lenis hijack — let
+    // mobile do its own thing for buttery, fast feel.
+    const isTouch = window.matchMedia("(pointer: coarse)").matches;
+    if (isTouch) return;
 
     const lenis = new Lenis({
       duration: 1.2,

@@ -82,3 +82,19 @@
             mask-image: linear-gradient(180deg, #000 70%, transparent);
   }
 }
+
+/* Mobile defaults: tighter section padding + faster perceived performance. */
+@media (max-width: 640px) {
+  section.py-28,
+  section.py-32,
+  section.py-36 {
+    padding-top: 4rem;
+    padding-bottom: 4rem;
+  }
+  /* Drop expensive backdrop blurs on mobile — Safari iOS chokes on them */
+  .backdrop-blur-xl,
+  .backdrop-blur-2xl {
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+  }
+}

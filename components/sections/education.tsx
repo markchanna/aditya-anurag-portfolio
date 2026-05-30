@@ -14,20 +14,20 @@ const layout = [
 
 export function Education() {
   return (
-    <section id="education" className="relative bg-ink py-28 sm:py-36">
+    <section id="education" className="relative bg-ink py-16 sm:py-28 lg:py-36">
       <div className="container">
         <FadeUp>
           <p className="text-[11px] uppercase tracking-[0.3em] text-white/40">
             Education
           </p>
-          <h2 className="mt-3 font-display text-display-sm text-white">
+          <h2 className="mt-3 font-display text-3xl font-bold leading-[1.05] tracking-tight text-white sm:text-display-sm">
             Trained globally.
             <br />
             Applied locally.
           </h2>
         </FadeUp>
 
-        <div className="mt-16 grid gap-5 lg:grid-cols-12 lg:grid-rows-2">
+        <div className="mt-10 grid gap-4 sm:mt-16 sm:gap-5 lg:grid-cols-12 lg:grid-rows-2">
           {EDUCATION.map((e, i) => (
             <motion.article
               key={e.school}
@@ -41,7 +41,7 @@ export function Education() {
               }}
               whileHover={{ y: -4 }}
               className={cn(
-                "group relative flex flex-col justify-between overflow-hidden rounded-[2rem] border border-white/10 bg-white/[0.03] p-8 transition-all duration-500 hover:border-gold/40",
+                "group relative flex flex-col justify-between overflow-hidden rounded-2xl border border-white/10 bg-white/[0.03] p-6 transition-all duration-500 hover:border-gold/40 sm:rounded-[2rem] sm:p-8",
                 layout[i] ?? "lg:col-span-6"
               )}
             >
@@ -64,7 +64,7 @@ export function Education() {
                 <h3
                   className={cn(
                     "mt-3 font-display font-semibold text-white",
-                    i === 0 ? "text-display-xs" : "text-3xl"
+                    i === 0 ? "text-2xl sm:text-display-xs" : "text-xl sm:text-3xl"
                   )}
                 >
                   {e.school}

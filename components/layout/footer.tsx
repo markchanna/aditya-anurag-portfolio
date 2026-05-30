@@ -14,7 +14,7 @@ const links = [
 
 export function Footer() {
   return (
-    <footer className="relative overflow-hidden bg-ink py-20">
+    <footer className="relative overflow-hidden bg-ink py-12 sm:py-20">
       <div className="container">
         <div className="grid gap-12 lg:grid-cols-12">
           <motion.div

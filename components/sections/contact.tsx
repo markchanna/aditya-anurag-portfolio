@@ -21,7 +21,7 @@ export function Contact() {
   return (
     <section
       id="contact"
-      className="relative isolate flex min-h-screen items-center overflow-hidden bg-ink py-28"
+      className="relative isolate flex min-h-screen items-center overflow-hidden bg-ink py-16 sm:py-28"
     >
       <div className="pointer-events-none absolute inset-0 -z-10">
         <motion.div
@@ -39,7 +39,7 @@ export function Contact() {
             <p className="text-[11px] uppercase tracking-[0.3em] text-white/40">
               Skillset Consulting · As a Service
             </p>
-            <h2 className="mt-6 font-display text-display-md text-white">
+            <h2 className="mt-4 font-display text-4xl font-bold leading-[0.95] tracking-tight text-white sm:mt-6 sm:text-display-md">
               <SplitText
                 lines={["Hire a Mind,", "Not Just a Deck."]}
                 stagger={0.15}
@@ -51,11 +51,10 @@ export function Contact() {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
               transition={{ duration: 1, ease: [0.22, 1, 0.36, 1], delay: 0.4 }}
-              className="mt-8 max-w-xl text-base text-white/70 sm:text-lg"
+              className="mt-6 max-w-xl text-sm leading-relaxed text-white/70 sm:mt-8 sm:text-lg"
             >
-              I partner with founders, operators and investors as an embedded
-              consultant — bringing product, strategy, investment and operations
-              firepower to projects that need a sharp, accountable mind on the
+              Embedded consulting for founders, operators and investors —
+              product, strategy, investment and operations firepower on the
               inside. One brief, one operator, measurable outcomes.
             </motion.p>
 

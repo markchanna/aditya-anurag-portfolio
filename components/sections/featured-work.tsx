@@ -9,28 +9,28 @@ import { CASE_STUDIES } from "@/constants/content";
 
 export function FeaturedWork() {
   return (
-    <section id="work" className="relative bg-ink py-28 sm:py-36">
+    <section id="work" className="relative bg-ink py-16 sm:py-28 lg:py-36">
       <div className="container">
-        <div className="flex flex-col items-start justify-between gap-6 sm:flex-row sm:items-end">
+        <div className="flex flex-col items-start justify-between gap-4 sm:gap-6 sm:flex-row sm:items-end">
           <FadeUp>
             <p className="text-[11px] uppercase tracking-[0.3em] text-white/40">
               Featured Work
             </p>
-            <h2 className="mt-3 font-display text-display-sm text-white">
+            <h2 className="mt-3 font-display text-3xl font-bold leading-[1.05] tracking-tight text-white sm:text-display-sm">
               Case studies in
               <br />
               strategy, capital and ops.
             </h2>
           </FadeUp>
           <FadeUp delay={0.15}>
-            <p className="max-w-md text-white/60">
+            <p className="max-w-md text-sm text-white/60 sm:text-base">
               A selected set of engagements distilled into the challenge, approach
               and measurable impact.
             </p>
           </FadeUp>
         </div>
 
-        <div className="mt-16 grid gap-6 lg:grid-cols-2">
+        <div className="mt-10 grid gap-5 sm:mt-16 sm:gap-6 lg:grid-cols-2">
           {CASE_STUDIES.map((cs, i) => (
             <motion.article
               key={cs.slug}
@@ -42,7 +42,7 @@ export function FeaturedWork() {
                 ease: [0.22, 1, 0.36, 1],
                 delay: (i % 2) * 0.1,
               }}
-              className="group relative overflow-hidden rounded-[2rem] border border-white/10 bg-white/[0.03]"
+              className="group relative overflow-hidden rounded-2xl border border-white/10 bg-white/[0.03] sm:rounded-[2rem]"
             >
               <Link
                 href={`/work/${cs.slug}`}
@@ -78,15 +78,15 @@ export function FeaturedWork() {
                 </div>
               </div>
 
-              <div className="relative p-7 sm:p-8">
+              <div className="relative p-5 sm:p-8">
                 <p className="text-[11px] uppercase tracking-[0.22em] text-gold">
                   {cs.client}
                 </p>
-                <h3 className="mt-2 font-display text-2xl font-semibold text-white sm:text-3xl">
+                <h3 className="mt-2 font-display text-xl font-semibold text-white sm:text-3xl">
                   {cs.title}
                 </h3>
 
-                <div className="mt-5 grid gap-4 text-sm text-white/70 sm:grid-cols-2">
+                <div className="mt-4 grid gap-3 text-sm text-white/70 sm:mt-5 sm:gap-4 sm:grid-cols-2">
                   <div>
                     <p className="text-[10px] uppercase tracking-[0.22em] text-white/40">
                       Challenge

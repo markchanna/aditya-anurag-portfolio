@@ -50,14 +50,14 @@ export function Skills() {
   }, []);
 
   return (
-    <section id="skills" className="relative bg-ink py-28 sm:py-36">
+    <section id="skills" className="relative bg-ink py-16 sm:py-28 lg:py-36">
       <div className="container">
         <div className="flex flex-col items-start justify-between gap-6 sm:flex-row sm:items-end">
           <FadeUp>
             <p className="text-[11px] uppercase tracking-[0.3em] text-white/40">
               Skills Matrix
             </p>
-            <h2 className="mt-3 font-display text-display-sm text-white">
+            <h2 className="mt-3 font-display text-3xl font-bold leading-[1.05] tracking-tight text-white sm:text-display-sm">
               The toolkit, on the table.
             </h2>
           </FadeUp>
@@ -73,7 +73,7 @@ export function Skills() {
           ref={rootRef}
           onMouseEnter={() => setPaused(true)}
           onMouseLeave={() => setPaused(false)}
-          className="mt-16 overflow-hidden rounded-[2rem] border border-white/10 bg-gradient-to-br from-white/[0.04] via-white/[0.02] to-transparent"
+          className="mt-10 overflow-hidden rounded-2xl border border-white/10 bg-gradient-to-br from-white/[0.04] via-white/[0.02] to-transparent sm:mt-16 sm:rounded-[2rem]"
         >
           <div className="grid grid-cols-1 lg:grid-cols-12">
             {/* ── Left rail: categories ── */}

@@ -14,9 +14,9 @@ const aboutStats = [
 
 export function About() {
   return (
-    <section id="about" className="relative bg-ink py-28 sm:py-36">
+    <section id="about" className="relative bg-ink py-16 sm:py-28 lg:py-36">
       <div className="container">
-        <FadeUp className="relative overflow-hidden rounded-[2.5rem] bg-bone p-8 text-ink-900 sm:p-12 lg:p-16">
+        <FadeUp className="relative overflow-hidden rounded-[1.75rem] bg-bone p-6 text-ink-900 sm:rounded-[2.5rem] sm:p-12 lg:p-16">
           {/* Subtle inner glow */}
           <div
             aria-hidden
@@ -79,7 +79,7 @@ export function About() {
               <p className="text-[11px] uppercase tracking-[0.3em] text-ink-900/50">
                 About
               </p>
-              <h2 className="mt-4 font-display text-display-sm text-ink-900">
+              <h2 className="mt-3 font-display text-3xl font-bold leading-[1.05] tracking-tight text-ink-900 sm:mt-4 sm:text-display-sm">
                 A future business leader,
                 <br />
                 built across continents

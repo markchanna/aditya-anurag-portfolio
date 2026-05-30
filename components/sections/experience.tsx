@@ -16,20 +16,20 @@ export function Experience() {
   const lineScale = useTransform(scrollYProgress, [0, 1], [0, 1]);
 
   return (
-    <section id="experience" className="relative bg-ink py-28 sm:py-36">
+    <section id="experience" className="relative bg-ink py-16 sm:py-28 lg:py-36">
       <div className="container">
         <FadeUp>
           <p className="text-[11px] uppercase tracking-[0.3em] text-white/40">
             Experience
           </p>
-          <h2 className="mt-3 font-display text-display-sm text-white">
+          <h2 className="mt-3 font-display text-3xl font-bold leading-[1.05] tracking-tight text-white sm:text-display-sm">
             A career engineered
             <br />
             across disciplines.
           </h2>
         </FadeUp>
 
-        <div ref={ref} className="relative mt-20">
+        <div ref={ref} className="relative mt-12 sm:mt-20">
           {/* Vertical luxury rail */}
           <div className="absolute left-4 top-0 bottom-0 w-[1px] bg-white/10 sm:left-1/2" />
           <motion.div
@@ -37,7 +37,7 @@ export function Experience() {
             className="absolute left-4 top-0 bottom-0 w-[1px] bg-gradient-to-b from-gold via-gold/60 to-transparent sm:left-1/2"
           />
 
-          <ul className="space-y-16 sm:space-y-24">
+          <ul className="space-y-10 sm:space-y-24">
             {EXPERIENCES.map((exp, i) => {
               const right = i % 2 === 1;
               return (
@@ -78,7 +78,7 @@ export function Experience() {
                       viewport={{ once: true, margin: "-15% 0px" }}
                       transition={{ duration: 1, ease: [0.22, 1, 0.36, 1] }}
                       whileHover={{ scale: 1.02 }}
-                      className="group relative overflow-hidden rounded-3xl border border-white/10 bg-white/[0.03] p-7 transition-all duration-500 hover:border-gold/40 hover:shadow-[0_30px_80px_-30px_rgba(200,166,107,0.4)]"
+                      className="group relative overflow-hidden rounded-2xl border border-white/10 bg-white/[0.03] p-5 transition-all duration-500 hover:border-gold/40 hover:shadow-[0_30px_80px_-30px_rgba(200,166,107,0.4)] sm:rounded-3xl sm:p-7"
                     >
                       <div
                         aria-hidden
@@ -89,7 +89,7 @@ export function Experience() {
                         }}
                       />
                       {/* Company photo strip */}
-                      <div className={`relative -mx-7 -mt-7 mb-6 aspect-[16/7] overflow-hidden ${right ? "sm:rounded-tr-3xl sm:rounded-tl-3xl" : "rounded-t-3xl"}`}>
+                      <div className={`relative -mx-5 -mt-5 mb-5 aspect-[16/8] overflow-hidden rounded-t-2xl sm:-mx-7 sm:-mt-7 sm:mb-6 sm:aspect-[16/7] sm:rounded-t-3xl`}>
                         <Image
                           src={exp.image}
                           alt={exp.imageAlt}
@@ -112,7 +112,7 @@ export function Experience() {
                       <p className="text-[11px] uppercase tracking-[0.28em] text-gold">
                         {exp.role}
                       </p>
-                      <h3 className="mt-2 font-display text-3xl font-semibold text-white">
+                      <h3 className="mt-2 font-display text-2xl font-semibold text-white sm:text-3xl">
                         {exp.company}
                       </h3>
 

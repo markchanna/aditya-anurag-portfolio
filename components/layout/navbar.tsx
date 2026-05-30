@@ -58,10 +58,11 @@ export function Navbar() {
         <MagneticButton
           href="#contact"
           variant="primary"
-          className="px-5 py-2 text-xs"
+          className="px-3 py-1.5 text-[11px] sm:px-5 sm:py-2 sm:text-xs"
           strength={0.25}
         >
-          Let&apos;s Connect
+          <span className="hidden sm:inline">Let&apos;s Connect</span>
+          <span className="sm:hidden">Connect</span>
           <ArrowUpRight className="h-3.5 w-3.5" strokeWidth={2.25} />
         </MagneticButton>
       </nav>
