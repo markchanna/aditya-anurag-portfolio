@@ -45,7 +45,7 @@ export function Hero() {
       {/* Outer card */}
       <motion.div
         style={{ opacity: heroOpacity, y: heroY }}
-        className="relative mx-auto flex min-h-[560px] w-full max-w-[1480px] flex-col overflow-hidden rounded-[1.75rem] border border-white/10 sm:min-h-[640px] sm:rounded-[2.25rem] sm:h-[calc(100vh-7.5rem)]"
+        className="relative mx-auto flex h-[88vh] min-h-[600px] w-full max-w-[1480px] flex-col overflow-hidden rounded-[1.75rem] border border-white/10 sm:min-h-[640px] sm:rounded-[2.25rem] sm:h-[calc(100vh-7.5rem)]"
       >
         {/* Portrait background with zoom-out reveal */}
         <motion.div
@@ -68,9 +68,12 @@ export function Hero() {
               style={{ objectPosition: "center top" }}
             />
           </motion.div>
-          {/* Cinematic grading — keeps headline legible while letting the portrait breathe */}
-          <div className="absolute inset-0 bg-gradient-to-r from-ink/85 via-ink/40 to-transparent" />
-          <div className="absolute inset-0 bg-gradient-to-t from-ink/95 via-ink/30 to-ink/10" />
+          {/* Cinematic grading
+              — Mobile: heavy at top + bottom so the face stays visible in the middle.
+              — Desktop: side-graded so left text reads + right portrait stays open. */}
+          <div className="absolute inset-0 bg-gradient-to-b from-ink via-ink/15 to-ink sm:hidden" />
+          <div className="absolute inset-0 hidden sm:block sm:bg-gradient-to-r sm:from-ink/85 sm:via-ink/40 sm:to-transparent" />
+          <div className="absolute inset-0 hidden sm:block sm:bg-gradient-to-t sm:from-ink/95 sm:via-ink/30 sm:to-ink/10" />
           <div className="absolute inset-0 bg-grain opacity-[0.05] mix-blend-overlay" />
         </motion.div>
 
@@ -94,14 +97,15 @@ export function Hero() {
             initial={{ opacity: 0, y: 16 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.9, ease: [0.22, 1, 0.36, 1], delay: 1.3 }}
-            className="inline-flex items-center gap-2 rounded-full border border-white/15 bg-ink/40 px-4 py-1.5 backdrop-blur-xl"
+            className="inline-flex items-center gap-2 rounded-full border border-white/15 bg-ink/40 px-3 py-1 backdrop-blur-xl sm:px-4 sm:py-1.5"
           >
             <span className="relative grid h-2 w-2 place-items-center">
               <span className="absolute inset-0 animate-ping rounded-full bg-gold/70" />
               <span className="relative h-1.5 w-1.5 rounded-full bg-gold" />
             </span>
             <span className="text-[10px] uppercase tracking-[0.22em] text-white/75 sm:text-[11px]">
-              MBA · Hult Dubai · Class of 2026
+              <span className="sm:hidden">MBA · Class of 2026</span>
+              <span className="hidden sm:inline">MBA · Hult Dubai · Class of 2026</span>
             </span>
           </motion.div>
 
@@ -121,14 +125,14 @@ export function Hero() {
         </div>
 
         {/* ────────── MAIN: Big name + ® mark ────────── */}
-        <div className="relative z-10 flex flex-1 flex-col justify-between px-5 sm:px-8 lg:px-10">
-          <div className="mt-3 sm:mt-6 lg:mt-8">
-            <h1 className="flex flex-wrap items-start font-display font-extrabold leading-[0.92] tracking-tightest text-white drop-shadow-[0_8px_30px_rgba(0,0,0,0.55)]">
+        <div className="relative z-10 flex flex-1 flex-col justify-end px-5 sm:justify-between sm:px-8 lg:px-10">
+          <div className="mt-auto sm:mt-6 lg:mt-8">
+            <h1 className="flex flex-wrap items-start font-display font-extrabold leading-[0.92] tracking-tightest text-white drop-shadow-[0_8px_30px_rgba(0,0,0,0.7)]">
               <motion.span
                 initial={{ y: 80, opacity: 0, filter: "blur(12px)" }}
                 animate={{ y: 0, opacity: 1, filter: "blur(0px)" }}
                 transition={{ duration: 1.2, ease: [0.22, 1, 0.36, 1], delay: 1.6 }}
-                className="text-[clamp(3rem,9vw,7.5rem)]"
+                className="text-[clamp(2.5rem,9vw,7.5rem)]"
               >
                 Aditya
               </motion.span>
@@ -146,7 +150,7 @@ export function Hero() {
               initial={{ opacity: 0, y: 16 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 1, ease: [0.22, 1, 0.36, 1], delay: 2.1 }}
-              className="mt-3 max-w-xl font-display text-lg font-semibold leading-tight tracking-tight text-white sm:mt-4 sm:text-3xl lg:text-4xl"
+              className="mt-2 max-w-xl font-display text-base font-semibold leading-snug tracking-tight text-white sm:mt-4 sm:text-3xl lg:text-4xl"
             >
               Building Products,
               <br />
@@ -156,41 +160,37 @@ export function Hero() {
           </div>
 
           {/* ────────── BOTTOM ROW: Description + CTAs left, Profile card right ────────── */}
-          <div className="grid items-end gap-5 pb-5 pt-6 sm:gap-6 sm:pb-8 sm:pt-10 lg:grid-cols-12 lg:gap-8 lg:pb-10">
+          <div className="grid items-end gap-4 pb-4 pt-5 sm:gap-6 sm:pb-8 sm:pt-10 lg:grid-cols-12 lg:gap-8 lg:pb-10">
             <motion.div
               initial={{ opacity: 0, y: 18 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 1, ease: [0.22, 1, 0.36, 1], delay: 2.3 }}
               className="lg:col-span-7 xl:col-span-8"
             >
-              {/* Short on mobile, full on desktop */}
+              {/* Description hidden on mobile to keep face visible; shown desktop+ */}
               <p className="hidden max-w-xl text-sm leading-relaxed text-white/80 sm:block sm:text-base">
                 A future product strategist and business leader operating at the
                 intersection of product, investment and operations. Trained across
                 aerospace, consulting, EdTech and Dubai real estate.
               </p>
-              <p className="text-[13px] leading-relaxed text-white/80 sm:hidden">
-                Product, investment & operations across aerospace, consulting,
-                EdTech and Dubai real estate.
-              </p>
 
-              <div className="mt-5 flex flex-wrap items-center gap-2.5 sm:mt-6 sm:gap-3">
-                <MagneticButton href="#experience" variant="primary" className="px-5 py-3 text-xs sm:px-7 sm:py-4 sm:text-sm">
+              <div className="mt-2 flex flex-wrap items-center gap-2.5 sm:mt-6 sm:gap-3">
+                <MagneticButton href="#experience" variant="primary" className="px-4 py-2.5 text-[11px] sm:px-7 sm:py-4 sm:text-sm">
                   View Experience
-                  <ArrowUpRight className="h-3.5 w-3.5 sm:h-4 sm:w-4" strokeWidth={2.25} />
+                  <ArrowUpRight className="h-3 w-3 sm:h-4 sm:w-4" strokeWidth={2.25} />
                 </MagneticButton>
-                <MagneticButton href="#contact" variant="secondary" className="px-5 py-3 text-xs sm:px-7 sm:py-4 sm:text-sm">
+                <MagneticButton href="#contact" variant="secondary" className="px-4 py-2.5 text-[11px] sm:px-7 sm:py-4 sm:text-sm">
                   Let&apos;s Connect
                 </MagneticButton>
               </div>
             </motion.div>
 
-            {/* Profile chip — Kenzo-style */}
+            {/* Profile chip — Kenzo-style. Hidden on mobile to let the portrait dominate. */}
             <motion.aside
               initial={{ opacity: 0, y: 40, scale: 0.94 }}
               animate={{ opacity: 1, y: 0, scale: 1 }}
               transition={{ duration: 1.1, ease: [0.22, 1, 0.36, 1], delay: 2.45 }}
-              className="lg:col-span-5 lg:justify-self-end xl:col-span-4"
+              className="hidden sm:block lg:col-span-5 lg:justify-self-end xl:col-span-4"
             >
               <motion.div
                 animate={{ y: [0, -8, 0] }}

@@ -448,7 +448,7 @@ export const EDUCATION: EducationItem[] = [
     emphasis: "Strategy · Entrepreneurship",
     detail: "Dubai campus. Building, scaling and investing in modern businesses. Completing in August.",
     domain: "hult.edu",
-    logo: "/logos/hult.jpeg",
+    logo: "/logos/hult.png",
   },
   {
     school: "University of Manchester",
@@ -456,7 +456,7 @@ export const EDUCATION: EducationItem[] = [
     period: "United Kingdom",
     detail: "Advanced engineering foundations underpinning systems thinking.",
     domain: "manchester.ac.uk",
-    logo: "/logos/manchester.png",
+    logo: "/logos/manchester-uni.png",
   },
   {
     school: "JNTU Hyderabad",
@@ -464,7 +464,7 @@ export const EDUCATION: EducationItem[] = [
     period: "India",
     detail: "First-principles training in mechanics, materials and operations.",
     domain: "jntuh.ac.in",
-    logo: "/logos/jntu.jpg",
+    logo: "/logos/jntu.png",
   },
 ];
 
