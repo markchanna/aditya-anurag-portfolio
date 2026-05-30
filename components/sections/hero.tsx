@@ -136,14 +136,6 @@ export function Hero() {
               >
                 Aditya
               </motion.span>
-              <motion.span
-                initial={{ scale: 0.4, opacity: 0, rotate: -20 }}
-                animate={{ scale: 1, opacity: 1, rotate: 0 }}
-                transition={{ duration: 1, ease: [0.22, 1, 0.36, 1], delay: 2.2 }}
-                className="ml-2 mt-2 text-[clamp(1rem,2.4vw,2rem)] font-medium text-white/85 sm:ml-3"
-              >
-                ®
-              </motion.span>
             </h1>
 
             <motion.p
